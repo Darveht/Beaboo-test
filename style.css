@@ -1,5 +1,4 @@
-  <style>
-    /* ESTILOS BASE ADAPTADOS */
+  /* ESTILOS BASE ADAPTADOS */
 body {
   font-family: 'Roboto', sans-serif;
   background: white;
@@ -17,7 +16,6 @@ body {
   border-bottom: 2px solid #FE2C55;
   margin: 20px 0;
 }
-
 
 /* Estilo para las estrellas seleccionadas */
 .star.selected {
@@ -95,7 +93,7 @@ body {
   color: #000;
 }
 
-    /* MODAL DE ERROR PARA USUARIO BLOQUEADO */
+/* MODAL DE ERROR PARA USUARIO BLOQUEADO */
 #blocked-error-modal {
   position: fixed;
   inset: 0;
@@ -306,34 +304,6 @@ body {
     box-shadow: 0 0 0 10px rgba(254, 44, 85, 0);
   }
   100% {
-
-function saveScheduledChapter(chapterId, publishDate) {
-  firebase.database().ref('scheduledChapters/' + chapterId).set({
-    publishDate: publishDate,
-    status: 'pending'
-  });
-}
-
-function checkScheduledChapters() {
-  const now = new Date().getTime();
-  firebase.database().ref('scheduledChapters').once('value', snapshot => {
-    snapshot.forEach(child => {
-      const scheduled = child.val();
-      if (scheduled.status === 'pending' && new Date(scheduled.publishDate).getTime() <= now) {
-        // Publicar el capítulo
-        firebase.database().ref('stories/' + currentEditingStory.id + '/chapters/' + child.key).update({
-          status: 'published'
-        });
-        // Actualizar estado del capítulo programado
-        child.ref.update({ status: 'published' });
-      }
-    });
-  });
-}
-
-// Verificar capítulos programados cada minuto
-setInterval(checkScheduledChapters, 60000);
-
     box-shadow: 0 0 0 0 rgba(254, 44, 85, 0);
   }
 }
@@ -357,724 +327,340 @@ setInterval(checkScheduledChapters, 60000);
   animation: pulse 2s infinite;
   pointer-events: none;
 }
-    /* ----------------- MODIFICACIONES AGREGADAS ----------------- */
-    /* Botón de iniciar transmisión en vivo: forma circular y sin texto */
-    #live-startBtn {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #00c6ba, #0082c6);
-      box-shadow: 0 4px 10px rgba(0, 198, 186, 0.4);
-    }
-
-    /* Ocultar la cruz en el transmisor (se mantiene oculta) */
-    #live-closeBtn {
-      display: none !important;
-      /* Asegura que no se muestre */
-    }
-
-    /* Panel de estadísticas en edición */
-    .stats-panel>div:not(:last-child) {
-      border-right: 1px solid #1e4994;
-    }
-
-    /* Gift Drawer: modal de regalos que se desliza desde abajo */
-    #gift-drawer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 0;
-      background-color: #0d1935;
-      overflow: hidden;
-      transition: height 0.4s ease;
-      z-index: 10000;
-      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.5);
-      border-top: 1px solid #1e4994;
-    }
-
-    #gift-drawer.open {
-      height: 50vh;
-      overflow-y: auto;
-    }
-
-    #gift-drawer .gift-container {
-      padding: 20px;
-    }
-
-    #gift-drawer .gift-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      text-align: center;
-    }
-
-    #gift-drawer .gift-item img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    }
-
-    #gift-drawer .gift-item span {
-      font-size: 0.8rem;
-      margin-top: 4px;
-      display: block;
-      color: #e6f0ff;
-    }
-
-    /* Animación del regalo (overlay) – ajustada para ocupar todo el ancho y centrarse */
-    #gift-animation {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 50vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 11000;
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.5s ease-out;
-      font-size: 0.8rem;
-      padding: 5px;
-    }
-
-    /* MARCOS ANIMADOS PARA FOTOS DE PERFIL */
-    .rainbow-frame {
-      border: 4px solid;
-      border-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet) 1;
-      animation: rainbow-rotate 3s linear infinite;
-    }
-
-    @keyframes rainbow-rotate {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
-    }
-
-    .fire-frame {
-      border: 4px solid #ff4500;
-      animation: fire-pulse 1.5s ease-in-out infinite alternate;
-      box-shadow: 0 0 20px #ff4500;
-    }
-
-    @keyframes fire-pulse {
-      0% { 
-        border-color: #ff4500; 
-        box-shadow: 0 0 20px #ff4500, inset 0 0 20px #ff6500;
-      }
-      50% { 
-        border-color: #ff6500; 
-        box-shadow: 0 0 30px #ff6500, inset 0 0 30px #ff8500;
-      }
-      100% { 
-        border-color: #ff8500; 
-        box-shadow: 0 0 40px #ff8500, inset 0 0 40px #ffa500;
-      }
-    }
-
-    .electric-frame {
-      border: 4px solid #00ffff;
-      animation: electric-spark 0.8s ease-in-out infinite;
-      box-shadow: 0 0 15px #00ffff;
-    }
-
-    @keyframes electric-spark {
-      0%, 100% { 
-        border-color: #00ffff; 
-        box-shadow: 0 0 15px #00ffff;
-      }
-      25% { 
-        border-color: #66ffff; 
-        box-shadow: 0 0 25px #66ffff, 0 0 35px #00ccff;
-      }
-      50% { 
-        border-color: #ffffff; 
-        box-shadow: 0 0 35px #ffffff, 0 0 45px #00ffff;
-      }
-      75% { 
-        border-color: #ccffff; 
-        box-shadow: 0 0 25px #ccffff, 0 0 35px #00aaff;
-      }
-    }
-
-    .galaxy-frame {
-      border: 4px solid #4b0082;
-      background: linear-gradient(45deg, #4b0082, #8a2be2, #9932cc, #ba55d3);
-      background-size: 400% 400%;
-      animation: galaxy-drift 4s ease-in-out infinite;
-      position: relative;
-    }
-
-    .galaxy-frame::before {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: -4px;
-      right: -4px;
-      bottom: -4px;
-      background: linear-gradient(45deg, #ffffff, #ffff00, #ffffff);
-      border-radius: 50%;
-      z-index: -1;
-      animation: stars-twinkle 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes galaxy-drift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    @keyframes stars-twinkle {
-      0% { opacity: 0.3; }
-      100% { opacity: 0.8; }
-    }
-
-    .diamond-frame {
-      border: 4px solid #b9f2ff;
-      animation: diamond-sparkle 2s ease-in-out infinite;
-      box-shadow: 0 0 20px #b9f2ff;
-      position: relative;
-    }
-
-    .diamond-frame::before {
-      content: '✨';
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      font-size: 16px;
-      animation: sparkle-rotate 3s linear infinite;
-    }
-
-    .diamond-frame::after {
-      content: '💎';
-      position: absolute;
-      bottom: -10px;
-      left: -10px;
-      font-size: 16px;
-      animation: sparkle-rotate 3s linear infinite reverse;
-    }
-
-    @keyframes diamond-sparkle {
-      0%, 100% { 
-        border-color: #b9f2ff; 
-        box-shadow: 0 0 20px #b9f2ff;
-      }
-      50% { 
-        border-color: #ffffff; 
-        box-shadow: 0 0 30px #ffffff, 0 0 40px #b9f2ff;
-      }
-    }
-
-    @keyframes sparkle-rotate {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.2); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-
-    /* Aplicar marcos al perfil */
-    #profile-frame.rainbow { 
-      border: 4px solid;
-      border-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet) 1;
-      animation: rainbow-rotate 3s linear infinite;
-    }
-
-    #profile-frame.fire { 
-      border: 4px solid #ff4500;
-      animation: fire-pulse 1.5s ease-in-out infinite alternate;
-      box-shadow: 0 0 20px #ff4500;
-    }
-
-    #profile-frame.electric { 
-      border: 4px solid #00ffff;
-      animation: electric-spark 0.8s ease-in-out infinite;
-      box-shadow: 0 0 15px #00ffff;
-    }
-
-    #profile-frame.galaxy { 
-      border: 4px solid #4b0082;
-      background: linear-gradient(45deg, #4b0082, #8a2be2, #9932cc, #ba55d3);
-      background-size: 400% 400%;
-      animation: galaxy-drift 4s ease-in-out infinite;
-    }
-
-    #profile-frame.galaxy::before {
-      content: '';
-      position: absolute;
-      top: -4px;
-      left: -4px;
-      right: -4px;
-      bottom: -4px;
-      background: linear-gradient(45deg, #ffffff, #ffff00, #ffffff);
-      border-radius: 50%;
-      z-index: -1;
-      animation: stars-twinkle 2s ease-in-out infinite alternate;
-    }
-
-    #profile-frame.diamond { 
-      border: 4px solid #b9f2ff;
-      animation: diamond-sparkle 2s ease-in-out infinite;
-      box-shadow: 0 0 20px #b9f2ff;
-    }
-
-    #profile-frame.diamond::before {
-      content: '✨';
-      position: absolute;
-      top: -10px;
-      right: -10px;
-      font-size: 16px;
-      animation: sparkle-rotate 3s linear infinite;
-    }
-
-    #profile-frame.diamond::after {
-      content: '💎';
-      position: absolute;
-      bottom: -10px;
-      left: -10px;
-      font-size: 16px;
-      animation: sparkle-rotate 3s linear infinite reverse;
-    }
-
-    /* Nuevos marcos */
-    .neon-frame {
-      border: 4px solid #00ff88;
-      animation: neon-glow 2s ease-in-out infinite alternate;
-      box-shadow: 0 0 20px #00ff88, inset 0 0 20px #00ff88;
-    }
-
-    @keyframes neon-glow {
-      0% { 
-        border-color: #00ff88; 
-        box-shadow: 0 0 20px #00ff88, inset 0 0 20px #00ff88;
-      }
-      100% { 
-        border-color: #00ffff; 
-        box-shadow: 0 0 30px #00ffff, inset 0 0 30px #00ffff;
-      }
-    }
-
-    .royal-frame {
-      border: 4px solid #ffd700;
-      animation: royal-shine 3s ease-in-out infinite;
-      box-shadow: 0 0 25px #ffd700;
-      position: relative;
-    }
-
-    .royal-frame::before {
-      content: '👑';
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 20px;
-      animation: crown-bounce 2s ease-in-out infinite;
-    }
-
-    @keyframes royal-shine {
-      0%, 100% { 
-        border-color: #ffd700; 
-        box-shadow: 0 0 25px #ffd700;
-      }
-      50% { 
-        border-color: #ffed4e; 
-        box-shadow: 0 0 35px #ffed4e, 0 0 45px #ffd700;
-      }
-    }
-
-    @keyframes crown-bounce {
-      0%, 100% { transform: translateX(-50%) translateY(0px); }
-      50% { transform: translateX(-50%) translateY(-5px); }
-    }
-
-    /* Aplicar nuevos marcos al perfil */
-    #profile-frame.neon { 
-      border: 4px solid #00ff88;
-      animation: neon-glow 2s ease-in-out infinite alternate;
-      box-shadow: 0 0 20px #00ff88, inset 0 0 20px #00ff88;
-    }
-
-    #profile-frame.royal { 
-      border: 4px solid #ffd700;
-      animation: royal-shine 3s ease-in-out infinite;
-      box-shadow: 0 0 25px #ffd700;
-    }
-
-    #profile-frame.royal::before {
-      content: '👑';
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 20px;
-      animation: crown-bounce 2s ease-in-out infinite;
-    }
-
-    #gift-animation.show {
-      opacity: 1;
-      animation: slideUpGift 0.8s ease-out;
-      /* Ajustamos la duración y el efecto */
-    }
-
-    @keyframes slideUpGift {
-      from {
-        transform: translateY(100%);
-      }
-
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    /* Fondo del regalo para ocupar toda la pantalla */
-    #gift-animation::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.4);
-      /* Fondo semitransparente */
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    /* Estilos para regalos fuertes */
-    .gift-strong {
-      width: 100%;
-      /* Ocupa todo el ancho */
-      max-width: 80%;
-      /* Para que tenga un margen en pantallas pequeñas */
-      background: linear-gradient(135deg, #ff57a8, #7659ff);
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-      font-size: 1.5rem;
-      color: #fff;
-      text-align: center;
-    }
-
-    #gift-animation::before {
-      content: "";
-      position: absolute;
-      top: -20px;
-      left: 0;
-      right: 0;
-      height: 20px;
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
-      pointer-events: none;
-    }
-
-    /* Modales para reportar historia y bloqueo */
-    #report-story-modal {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background-color: #0d1935;
-      padding: 1rem;
-      border-top-left-radius: 1rem;
-      border-top-right-radius: 1rem;
-      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.5);
-      display: none;
-      max-height: 50vh;
-      overflow-y: auto;
-      transition: transform 0.3s ease-out;
-      transform: translateY(100%);
-      z-index: 10000;
-      border-top: 1px solid #1e4994;
-      color: #e6f0ff;
-    }
-
-    #story-blocked-modal {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(3, 10, 23, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-    }
-
-    /* VISTA LIVE (iQiyi Style) */
-    :root {
-      --iqiyi-teal: #00C6B9;
-      --iqiyi-blue: #2C7DFA;
-      --iqiyi-purple: #7659FF;
-      --iqiyi-pink: #FF57A8;
-    }
-
-    .live-container {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      background-color: #0d1117;
-      overflow: hidden;
-    }
-
-    .top-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      padding: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      background: linear-gradient(to bottom, rgba(13, 17, 23, 0.8) 0%, transparent 100%);
-    }
-
-    .user-info {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      color: white;
-    }
-
-    .user-profile {
-      display: flex;
-      align-items: center;
-      background-color: var(--iqiyi-teal);
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
-      gap: 0.5rem;
-      color: white;
-      font-weight: bold;
-    }
-
-    .viewer-count {
-      background-color: var(--iqiyi-blue);
-      padding: 0.5rem 1rem;
-      border-radius: 12px;
-      color: white;
-      font-weight: bold;
-    }
-
-    .side-buttons {
-      position: absolute;
-      right: 1rem;
-      bottom: 100px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .side-button {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: white;
-      gap: 0.5rem;
-    }
-
-    /* En la vista del transmisor se ocultan los botones laterales y el contenedor de comentarios */
-    #live-stream-modal .side-buttons,
-    #live-stream-modal #broadcasterCommentsContainer,
-    #live-stream-modal #live-indicator {
-      display: none !important;
-    }
-
-    /* Se mantiene la eliminación de la bottom-bar (no hay input de comentarios) */
-    .bottom-bar {
-      display: none;
-    }
-
-    /* Botones laterales (teal, purple, pink) para la vista de espectador */
-    .icon-button {
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .icon-button:hover {
-      transform: scale(1.1);
-    }
-
-    /* Botón teal: Heart */
-    #heartButton,
-    #heartButtonViewer {
-      background-color: var(--iqiyi-teal);
-    }
-
-    #heartButton img,
-    #heartButtonViewer img {
-      width: 24px;
-      height: 24px;
-    }
-
-    /* Botón purple: Gift */
-    #giftButton,
-    #giftButtonViewer {
-      background-color: var(--iqiyi-purple);
-    }
-
-    #giftButton img,
-    #giftButtonViewer img {
-      width: 24px;
-      height: 24px;
-    }
-
-    /* Botón pink: Share */
-    #shareButton,
-    #shareButtonViewer {
-      background-color: var(--iqiyi-pink);
-    }
-
-    /* Animación de corazones */
-    .floating-heart {
-      position: absolute;
-      animation: float-up 1.5s ease-out forwards;
-      opacity: 0;
-      width: 24px;
-      height: 24px;
-    }
-
-    @keyframes float-up {
-      0% {
-        transform: translateY(0) scale(1) rotate(0deg);
-        opacity: 1;
-      }
-
-      100% {
-        transform: translateY(-100px) scale(0) rotate(45deg);
-        opacity: 0;
-      }
-    }
-
-    .comments-container {
-      position: absolute;
-      bottom: 80px;
-      left: 0;
-      right: 0;
-      padding: 1rem;
-      pointer-events: none;
-    }
-
-    .comment-bubble {
-      background-color: var(--duolingo-green);
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      margin-bottom: 0.5rem;
-      max-width: 80%;
-      animation: fade-in-out 3s forwards;
-      font-weight: bold;
-    }
-
-    @keyframes fade-in-out {
-      0% {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      10% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      90% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      100% {
-        opacity: 0;
-        transform: translateY(-20px);
-      }
-    }
-
-    /* Contenedor para comentarios del transmisor (se oculta en este caso) */
-    #broadcasterCommentsContainer {
-      position: absolute;
-      bottom: 80px;
-      left: 0;
-      right: 0;
-      padding: 1rem;
-      max-height: 40%;
-      overflow-y: auto;
-      background: rgba(0, 0, 0, 0.4);
-      color: #111;
-      z-index: 101;
-    }
-
-    /* ---------- NUEVA SECCIÓN: Estilos para Computadora ---------- */
-    @media (min-width: 1024px) {
-      body.desktop {
-        background-color: #ffffff;
-        font-family: 'Nunito', sans-serif;
-      }
-
-      #bottom-nav {
-        background-color: rgba(255, 255, 255, 0.9);
-      }
-
-      /* Hacer las imágenes de autores destacados circulares en desktop */
-      #featured-authors .story-card img {
-        border-radius: 50%;
-        width: 160px;
-        height: 160px;
-        object-fit: cover;
-      }
-    }
-
-    /* ----------------- NUEVA SECCIÓN: Banner ApkPure ----------------- */
-    #apk-banner {
-      position: relative;
-      background: #f0f4f8;
-      border: 2px solid #58CC02;
-      border-radius: 8px;
-      padding: 16px;
-      margin: 24px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      overflow: hidden;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    #apk-banner .floating-bubble {
-      position: absolute;
-      top: -20px;
-      right: -20px;
-      width: 60px;
-      height: 60px;
-      background: rgba(88, 204, 2, 0.2);
-      border-radius: 50%;
-      animation: float 5s infinite ease-in-out;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #58CC02;
-    }
-
-    @keyframes float {
-      0% {
-        transform: translate(0, 0);
-      }
-
-      50% {
-        transform: translate(-10px, 10px);
-      }
-
-      100% {
-        transform: translate(0, 0);
-      }
-    }
-
-    /* NUEVA FUNCIÓN: Botón de descarga de historia para lectura offline */
-    #download-story-btn {
-      cursor: pointer;
-    }
-  </style>
+
+/* Transiciones generales */
+.transition { 
+  transition: all 0.2s ease-in-out; 
+}
+
+#bottom-nav.hide { 
+  transform: translateY(100%); 
+}
+
+/* Ocultar scrollbar */
+.scrollbar-hide::-webkit-scrollbar { 
+  display: none; 
+}
+
+.scrollbar-hide { 
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+/* MARCOS ANIMADOS PARA FOTOS DE PERFIL */
+.rainbow-frame {
+  border: 4px solid;
+  border-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet) 1;
+  animation: rainbow-rotate 3s linear infinite;
+}
+
+@keyframes rainbow-rotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.fire-frame {
+  border: 4px solid #ff4500;
+  animation: fire-pulse 1.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px #ff4500;
+}
+
+@keyframes fire-pulse {
+  0% { 
+    border-color: #ff4500; 
+    box-shadow: 0 0 20px #ff4500, inset 0 0 20px #ff6500;
+  }
+  50% { 
+    border-color: #ff6500; 
+    box-shadow: 0 0 30px #ff6500, inset 0 0 30px #ff8500;
+  }
+  100% { 
+    border-color: #ff8500; 
+    box-shadow: 0 0 40px #ff8500, inset 0 0 40px #ffa500;
+  }
+}
+
+.electric-frame {
+  border: 4px solid #00ffff;
+  animation: electric-spark 0.8s ease-in-out infinite;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+@keyframes electric-spark {
+  0%, 100% { 
+    border-color: #00ffff; 
+    box-shadow: 0 0 15px #00ffff;
+  }
+  25% { 
+    border-color: #66ffff; 
+    box-shadow: 0 0 25px #66ffff, 0 0 35px #00ccff;
+  }
+  50% { 
+    border-color: #ffffff; 
+    box-shadow: 0 0 35px #ffffff, 0 0 45px #00ffff;
+  }
+  75% { 
+    border-color: #ccffff; 
+    box-shadow: 0 0 25px #ccffff, 0 0 35px #00aaff;
+  }
+}
+
+.galaxy-frame {
+  border: 4px solid #4b0082;
+  background: linear-gradient(45deg, #4b0082, #8a2be2, #9932cc, #ba55d3);
+  background-size: 400% 400%;
+  animation: galaxy-drift 4s ease-in-out infinite;
+  position: relative;
+}
+
+.galaxy-frame::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: linear-gradient(45deg, #ffffff, #ffff00, #ffffff);
+  border-radius: 50%;
+  z-index: -1;
+  animation: stars-twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes galaxy-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes stars-twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
+
+.diamond-frame {
+  border: 4px solid #b9f2ff;
+  animation: diamond-sparkle 2s ease-in-out infinite;
+  box-shadow: 0 0 20px #b9f2ff;
+  position: relative;
+}
+
+.diamond-frame::before {
+  content: '✨';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 16px;
+  animation: sparkle-rotate 3s linear infinite;
+}
+
+.diamond-frame::after {
+  content: '💎';
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  font-size: 16px;
+  animation: sparkle-rotate 3s linear infinite reverse;
+}
+
+@keyframes diamond-sparkle {
+  0%, 100% { 
+    border-color: #b9f2ff; 
+    box-shadow: 0 0 20px #b9f2ff;
+  }
+  50% { 
+    border-color: #ffffff; 
+    box-shadow: 0 0 30px #ffffff, 0 0 40px #b9f2ff;
+  }
+}
+
+@keyframes sparkle-rotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Aplicar marcos al perfil */
+#profile-frame.rainbow { 
+  border: 4px solid;
+  border-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet) 1;
+  animation: rainbow-rotate 3s linear infinite;
+}
+
+#profile-frame.fire { 
+  border: 4px solid #ff4500;
+  animation: fire-pulse 1.5s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px #ff4500;
+}
+
+#profile-frame.electric { 
+  border: 4px solid #00ffff;
+  animation: electric-spark 0.8s ease-in-out infinite;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+#profile-frame.galaxy { 
+  border: 4px solid #4b0082;
+  background: linear-gradient(45deg, #4b0082, #8a2be2, #9932cc, #ba55d3);
+  background-size: 400% 400%;
+  animation: galaxy-drift 4s ease-in-out infinite;
+}
+
+#profile-frame.galaxy::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: linear-gradient(45deg, #ffffff, #ffff00, #ffffff);
+  border-radius: 50%;
+  z-index: -1;
+  animation: stars-twinkle 2s ease-in-out infinite alternate;
+}
+
+#profile-frame.diamond { 
+  border: 4px solid #b9f2ff;
+  animation: diamond-sparkle 2s ease-in-out infinite;
+  box-shadow: 0 0 20px #b9f2ff;
+}
+
+#profile-frame.diamond::before {
+  content: '✨';
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 16px;
+  animation: sparkle-rotate 3s linear infinite;
+}
+
+#profile-frame.diamond::after {
+  content: '💎';
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  font-size: 16px;
+  animation: sparkle-rotate 3s linear infinite reverse;
+}
+
+/* Nuevos marcos */
+.neon-frame {
+  border: 4px solid #00ff88;
+  animation: neon-glow 2s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px #00ff88, inset 0 0 20px #00ff88;
+}
+
+@keyframes neon-glow {
+  0% { 
+    border-color: #00ff88; 
+    box-shadow: 0 0 20px #00ff88, inset 0 0 20px #00ff88;
+  }
+  100% { 
+    border-color: #00ffff; 
+    box-shadow: 0 0 30px #00ffff, inset 0 0 30px #00ffff;
+  }
+}
+
+.royal-frame {
+  border: 4px solid #ffd700;
+  animation: royal-shine 3s ease-in-out infinite;
+  box-shadow: 0 0 25px #ffd700;
+  position: relative;
+}
+
+.royal-frame::before {
+  content: '👑';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  animation: crown-bounce 2s ease-in-out infinite;
+}
+
+@keyframes royal-shine {
+  0%, 100% { 
+    border-color: #ffd700; 
+    box-shadow: 0 0 25px #ffd700;
+  }
+  50% { 
+    border-color: #ffed4e; 
+    box-shadow: 0 0 35px #ffed4e, 0 0 45px #ffd700;
+  }
+}
+
+@keyframes crown-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+/* Aplicar nuevos marcos al perfil */
+#profile-frame.neon { 
+  border: 4px solid #00ff88;
+  animation: neon-glow 2s ease-in-out infinite alternate;
+  box-shadow: 0 0 20px #00ff88, inset 0 0 20px #00ff88;
+}
+
+#profile-frame.royal { 
+  border: 4px solid #ffd700;
+  animation: royal-shine 3s ease-in-out infinite;
+  box-shadow: 0 0 25px #ffd700;
+}
+
+#profile-frame.royal::before {
+  content: '👑';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  animation: crown-bounce 2s ease-in-out infinite;
+}
+
+/* Estilos para desktop */
+@media (min-width: 1024px) {
+  body.desktop {
+    background-color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  #bottom-nav {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Hacer las imágenes de autores destacados circulares en desktop */
+  #featured-authors .story-card img {
+    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+  }
+}
+
+/* Animaciones adicionales */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes messageIn {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-message {
+  animation: messageIn 0.3s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(-50%, 0px); }
+  50% { transform: translate(-50%, -10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
